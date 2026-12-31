@@ -100,9 +100,16 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/site.webmanifest",
 
   verification: {
     // Add your Google Search Console verification token here after setup
@@ -333,7 +340,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full scroll-smooth" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#82F4CF" />
+        <meta name="msapplication-TileColor" content="#82F4CF" />
+        <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
+        <meta name="msapplication-config" content="/browserconfig.xml" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#653018" />
         <meta name="apple-mobile-web-app-title" content="IceSaathi" />
         <meta name="application-name" content="IceSaathi" />
         <meta name="mobile-web-app-capable" content="yes" />
