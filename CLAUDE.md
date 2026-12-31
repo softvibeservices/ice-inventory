@@ -282,7 +282,7 @@ The full feature list is in Part A, section A3.
 
 Package/configuration details worth preserving:
 
-- TypeScript strict mode is enabled; the import alias @/\\* maps to src/\\*.
+- TypeScript strict mode is enabled; the import alias @/\* maps to src/\*.
 - Next.js image optimization permits HTTPS images from res.cloudinary.com.
 - next.config.mjs enables React strict mode and configures the canonical host redirect and response headers.
 - The project currently declares Next 14.2.x, while eslint-config-next is 15.5.0 and the React type packages are version 19 while the runtime is React 18.3.x. Review this version alignment before dependency upgrades.
@@ -342,7 +342,7 @@ Integration-specific notes:
 - Firebase: src/lib/firebase-admin.ts parses FIREBASE_SERVICE_ACCOUNT and initializes firebase-admin once. Bill/order creation attempts FCM delivery-partner notification as a non-fatal side effect.
 - Maps: Leaflet CSS is imported globally; the detailed partner map page dynamically loads map-related client code to avoid server-side window/document errors.
 
-Do not print, log, copy into documentation, or expose secret values. Never prefix server secrets with NEXT_PUBLIC\\_.
+Do not print, log, copy into documentation, or expose secret values. Never prefix server secrets with NEXT_PUBLIC\_.
 
 ### 6. Repository layout
 
@@ -412,7 +412,7 @@ Admin layout validates access through GET /api/admin/verify-access. Do not rely 
 
 ### 8. API route inventory
 
-All handlers live under src/app/api. Unless explicitly identified as public below, preserve the current server-side authentication guard. Protected browser requests generally send Authorization: Bearer \\<token>. Never trust tenant/user IDs from request bodies when the authenticated identity can supply them.
+All handlers live under src/app/api. Unless explicitly identified as public below, preserve the current server-side authentication guard. Protected browser requests generally send Authorization: Bearer \<token>. Never trust tenant/user IDs from request bodies when the authenticated identity can supply them.
 
 #### Account and authentication
 
@@ -525,11 +525,11 @@ The API inventory above is based on the route files present in the current main 
 
 - src/lib/userAuth.ts exports verifyUserRequest().
 - Protected shop API routes typically call verifyUserRequest(req) and immediately return the NextResponse if it is an auth error.
-- JWTs are sent using the Authorization: Bearer \\<token> header.
+- JWTs are sent using the Authorization: Bearer \<token> header.
 - The database user is checked on authenticated requests for existence, verification, pending setup, blocked status, tokenVersion, and device/session revocation.
 - Device-aware JWTs carry a deviceId. A device record must still exist and not be banned/revoked; deleting a device session is intended to invalidate that device's current token.
-- Admin JWT userId is the shop-owner User.\\_id.
-- Manager JWT userId is deliberately the shop owner's adminId so existing tenant queries continue to work. The actual manager User.\\_id is stored separately as managerId. This is intentional: tenant data filters use auth.userId; actor attribution uses auth.managerId.
+- Admin JWT userId is the shop-owner User.\_id.
+- Manager JWT userId is deliberately the shop owner's adminId so existing tenant queries continue to work. The actual manager User.\_id is stored separately as managerId. This is intentional: tenant data filters use auth.userId; actor attribution uses auth.managerId.
 - Keep tenant ownership based on the authenticated payload. Do not accept arbitrary userId/adminId from a client body as the source of authorization.
 - Some actions must explicitly restrict roles in addition to verifying a token. Preserve admin-only billing/subscription and super-admin guards.
 
@@ -779,47 +779,3 @@ Keep this file concise enough to remain useful but complete enough to prevent ar
 
 
 End of file.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# UPDATE THE CLAUDE.MD FILE
