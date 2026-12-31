@@ -7,7 +7,7 @@ This file is the repository guide for Claude Code and other coding agents. Read 
 - Repository: https://github.com/softvibeservices/ice-inventory
 - Product: IceSaathi (also referred to as Ice Saathi).
 - Default/deployment branch: main.
-- Current main head inspected for this guide: ec bf749756c0e880e948222863514f5a82d9cb43 (short SHA: ecbf7497; merge of PR #32).
+- Current main head inspected for this guide: ecbf749756c0e880e948222863514f5a82d9cb43 (short SHA: ecbf7497; merge of PR #32).
 - Latest commit currently visible on main: June 28, 2026. GitHub reports the repository's last push as June 30, 2026.
 - Visibility: public GitHub repository.
 - Primary application domain configured in source: https://www.icesaathi.co.in.
